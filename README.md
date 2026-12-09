@@ -70,6 +70,28 @@ window. The plist template shows where.
   the daemon's close until the client closes first. A plain relay shows the same, and it only
   matters to a client that reads until EOF.
 
+## Alternatives
+
+Checked in December 2026. Nothing I found fronts Rancher Desktop with a launchd-held socket.
+
+- **Rancher Desktop itself** has no setting that stops it when idle or starts it on demand, as far as
+  I can tell from its preferences and the [`rdctl` reference](https://docs.rancherdesktop.io/references/rdctl-command-reference/).
+- **Docker Desktop's [Resource Saver](https://docs.docker.com/desktop/use-desktop/resource-saver)**
+  stops its VM after a period with no containers. It is built in and only for Docker Desktop.
+- **[ColimaBar](https://github.com/imohitkr/colima-bar)** is a menu-bar app for Colima that starts
+  the VM when a docker command runs and can stop it when idle. It is a GUI app, and only for Colima.
+- **[siesta](https://github.com/marianposaceanu/siesta)**
+  ([write-up](https://ark.marianposaceanu.com/idle-colima-vm-memory-macos)) is a Swift tool that a
+  launchd agent runs every hour. It stops a Colima profile that has no running container, no other
+  process on its docker socket and no `colima ssh` session. It never starts one.
+- **Podman** on Linux can start `podman system service` through systemd socket activation, and the
+  service can exit after a [timeout](https://docs.podman.io/en/latest/markdown/podman-system-service.1.html).
+  I found no equivalent for `podman machine` on macOS.
+
+This tool differs in two ways. It sits in front of an existing Rancher Desktop install, so
+nothing changes in how Rancher is set up. And the start and the stop are one resident program,
+so there is no schedule to tune and nothing else to install.
+
 ## Development
 
 ```sh

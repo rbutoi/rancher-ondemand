@@ -1,0 +1,17 @@
+[package]
+name = "rancher-ondemand"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Starts Rancher Desktop when a docker client connects, and quits it when it has been idle"
+license = "MIT"
+repository = "https://github.com/rbutoi/rancher-ondemand"
+readme = "README.md"
+keywords = ["rancher-desktop", "docker", "launchd", "macos"]
+categories = ["command-line-utilities"]
+
+# No dependencies: std covers sockets and threads, and the one launchd call is declared by hand.
+
+[profile.release]
+lto = true
+strip = true

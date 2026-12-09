@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>io.github.rbutoi.rancher-ondemand</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>@BIN@</string>
+	</array>
+	<!-- Start at login, so the idle monitor also covers a Rancher Desktop opened by hand. -->
+	<key>RunAtLoad</key>
+	<true/>
+	<!-- launchd keeps this socket open and hands it to the program. 384 is mode 0600. -->
+	<key>Sockets</key>
+	<dict>
+		<key>Listeners</key>
+		<dict>
+			<key>SockPathName</key>
+			<string>@HOME@/.rd/ondemand.sock</string>
+			<key>SockPathMode</key>
+			<integer>384</integer>
+		</dict>
+	</dict>
+	<key>ProcessType</key>
+	<string>Interactive</string>
+	<key>StandardErrorPath</key>
+	<string>@HOME@/Library/Logs/rancher-ondemand.log</string>
+	<!-- To change the idle time (default 1800 seconds), add:
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>RANCHER_IDLE_SECS</key>
+		<string>3600</string>
+	</dict>
+	-->
+</dict>
+</plist>
